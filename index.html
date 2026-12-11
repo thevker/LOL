@@ -7,7 +7,7 @@
 <style>
     * { box-sizing: border-box; }
     body { margin:0;padding:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh;width:100vw;overflow:hidden;font-family:'Microsoft JhengHei','PingFang TC',sans-serif;user-select:none;touch-action:none; }
-    #game-container { width:100%;height:100%;max-width:1000px;max-height:600px;aspect-ratio:1000/600;position:relative;box-shadow:0 0 80px rgba(0,0,0,1);overflow:hidden;background:#000;border:1px solid #222; }
+    #game-container { width:1000px;height:600px;position:relative;box-shadow:0 0 80px rgba(0,0,0,1);overflow:hidden;background:#000;border:1px solid #222; }
     canvas { display:block;width:100%;height:100%; }
     .ui-layer { position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10; }
     .spotlight-header { position:absolute;top:3%;left:3%;opacity:0;transform:translateY(-20px);transition:all .6s cubic-bezier(.16,1,.3,1); }
@@ -61,6 +61,7 @@
     #start-screen { position:absolute;top:0;left:0;width:100%;height:100%;background:#000;z-index:100;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity .8s;overflow-y:auto;padding:16px; }
     #start-screen h1 { font-size:42px;color:#fff;letter-spacing:6px;margin-bottom:6px;text-shadow:0 0 40px rgba(0,229,255,.5);font-weight:300; }
     #start-screen .tagline { color:#888;font-size:11px;letter-spacing:4px;margin-bottom:12px; }
+    .pc-hint { color:#7fd7e8;font-size:11px;letter-spacing:1px;margin-bottom:14px;text-align:center;max-width:720px;padding:0 16px;line-height:1.7;opacity:.85; }
     .mode-select { margin-bottom:10px;text-align:center; }
     .mode-label { color:#888;font-size:10px;letter-spacing:3px;margin-bottom:6px; }
     .mode-buttons { display:flex;gap:8px;justify-content:center; }
@@ -146,6 +147,7 @@
         .combo-key { width:25px;height:25px;font-size:10px; }
         .subtitle { font-size:12px;bottom:10%; }
         #start-screen h1 { font-size:32px; }
+        .pc-hint { display:none; }
         .btn-group button { padding:9px 14px;font-size:12px; }
         .skill-btn-wrap { display:none; }
         #mobile-controls { display:block; }
@@ -287,42 +289,42 @@
                     <div class="is-key">Q</div>
                     <div class="is-body">
                         <div class="is-name">咒刃擲射 <small>45 能量 · 2 次充能</small></div>
-                        <div class="is-desc">投擲巨大咒刃，<b>230 (+0.8 額外AD) 物理傷害</b>，附加瞬印與墨印。<br>充能制，可連續施放兩次。</div>
+                        <div class="is-desc">投擲巨大咒刃，<b>230 (+0.8 額外AD) 物理傷害</b>，附加瞬印與墨印。<br>充能制，可連續施放兩次。<br><span style="color:#888">電腦版朝滑鼠方向投擲。</span></div>
                     </div>
                 </div>
                 <div class="intro-skill">
                     <div class="is-key">W</div>
                     <div class="is-body">
                         <div class="is-name">潛影咒備 <small>55 能量</small></div>
-                        <div class="is-desc">潛隱 1.25 秒。<br>下一次普攻：<b>160 (+0.4 額外AD) 物理傷害</b>，<span style="color:#ffd700">先引爆印記</span>，再附加弒印與瞬印。<br><strong style="color:#00e5ff">W 重置普攻。</strong></div>
+                        <div class="is-desc">潛隱 1.25 秒。<br>下一次普攻：<b>160 (+0.4 額外AD) 物理傷害</b>，<span style="color:#ffd700">先引爆印記</span>，再附加弒印與瞬印。<br><strong style="color:#00e5ff">W 重置普攻。</strong><br><span style="color:#888">潛隱期間敵人無法鎖定你。</span></div>
                     </div>
                 </div>
                 <div class="intro-skill">
                     <div class="is-key">E</div>
                     <div class="is-body">
                         <div class="is-name">瞬步襲殺 <small>35 能量</small></div>
-                        <div class="is-desc">衝刺造成 <b>200 (+0.7 額外AD) 物理傷害</b>。<br>命中瞬印會<span style="color:#00e5ff">刷新 E 冷卻</span>並回復 25 能量。<br>刷新後命中附加弒印與墨印。</div>
+                        <div class="is-desc">衝刺造成 <b>200 (+0.7 額外AD) 物理傷害</b>。<br>命中瞬印會<span style="color:#00e5ff">刷新 E 冷卻</span>並回復 25 能量。<br>刷新後命中附加弒印與墨印。<br><span style="color:#888">電腦版朝滑鼠方向衝刺，路徑與落點敵人皆會受傷。</span></div>
                     </div>
                 </div>
                 <div class="intro-skill">
                     <div class="is-key">R</div>
                     <div class="is-body">
                         <div class="is-name">墨咒終印 <small>終極技</small></div>
-                        <div class="is-desc"><strong style="color:#c8c8ff">吟唱 0.5 秒，期間無指定狀態（閃避所有傷害）。</strong><br>瞬移造成 <b>350 (+1.1 額外AD) 物理傷害</b>，附加終印。</div>
+                        <div class="is-desc"><strong style="color:#c8c8ff">吟唱 0.5 秒，期間無指定狀態（閃避所有傷害）。</strong><br>瞬移造成 <b>350 (+1.1 額外AD) 物理傷害</b>，附加終印。<br><span style="color:#888">電腦版朝滑鼠方向瞬移，落點範圍內敵人全部命中。</span></div>
                     </div>
                 </div>
                 <div class="intro-skill summoner">
                     <div class="is-key">D</div>
                     <div class="is-body">
                         <div class="is-name">點燃 <small>600 範圍 · 180 秒冷卻</small></div>
-                        <div class="is-desc">對目標施加 5 秒點燃，共造成 <b>410 真實傷害</b>（每 1 秒 82）。<br>斬殺期壓血線、封走位，無視護甲與魔抗。</div>
+                        <div class="is-desc">對目標施加 5 秒點燃，共造成 <b>410 真實傷害</b>（每 1 秒 82）。<br>斬殺期壓血線、封走位，無視護甲與魔抗。<br><span style="color:#888">自動鎖定當前目標或最近敵人。</span></div>
                     </div>
                 </div>
                 <div class="intro-skill summoner">
                     <div class="is-key">F</div>
                     <div class="is-body">
                         <div class="is-name">閃現 <small>400 距離 · 180 秒冷卻</small></div>
-                        <div class="is-desc">瞬間向指定方向位移 400 碼。<br>可穿牆、可躲大招、可追擊或逃生。<br><span style="color:#ffaa00">PC 按 D / F；手機點按 D / F 按鈕，方向依搖桿。</span></div>
+                        <div class="is-desc">瞬間向指定方向位移 400 碼。<br>可穿牆、可躲大招、可追擊或逃生。<br><span style="color:#ffaa00">電腦版朝滑鼠方向閃現；手機依搖桿方向。</span></div>
                     </div>
                 </div>
             </div>
@@ -333,6 +335,7 @@
     <div id="start-screen">
         <h1>墨咒影語</h1>
         <div class="tagline">英雄展示與團隊實戰</div>
+        <div class="pc-hint">PC 操作：右鍵點擊／按住地面移動 · 左鍵或 A 普攻 · Q／E／R 朝滑鼠方向施法 · F 朝滑鼠方向閃現 · D 自動鎖定目標施放點燃</div>
 
         <div class="mode-select">
             <div class="mode-label">對 戰 模 式</div>
@@ -360,6 +363,22 @@
 
 <script>
 /* =========================================================
+   視窗自適應（保持 1000:600 比例，不變形）
+========================================================= */
+function fitGameContainer(){
+    const c = document.getElementById('game-container');
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const scale = Math.min(vw / 1000, vh / 600);
+    c.style.width  = Math.max(1, Math.floor(1000 * scale)) + 'px';
+    c.style.height = Math.max(1, Math.floor(600 * scale)) + 'px';
+}
+window.addEventListener('resize', fitGameContainer);
+window.addEventListener('orientationchange', fitGameContainer);
+
+/* 禁用瀏覽器右鍵選單（遊戲內右鍵要做移動用） */
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+/* =========================================================
    介紹頁關閉
 ========================================================= */
 function closeIntro(){
@@ -375,6 +394,12 @@ const CD = { Q_CAST: 600, Q_CHARGE: 4800, W: 8400, E: 6000, R: 42000, AA: 667 };
 const SUMMONER = { D: { cd: 180000 }, F: { cd: 180000 } };
 const PROJ_SPEED_PER_MS = 1.2;
 function igniteDamage(){ return 50 + 20 * 18; }
+
+/* 是否為電腦（精細指標）裝置；電腦版 Q/E/R/F 朝滑鼠方向施法 */
+const IS_PC = (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: fine)').matches)
+              || !('ontouchstart' in window);
+/* 滑鼠在畫布上的世界座標 */
+let mouseWorld = { x: null, y: null };
 
 /* =========================================================
    音效
@@ -514,6 +539,8 @@ let currentToken = 0;
 let joystickActive = false;
 let joystickVector = { x:0, y:0 };
 let heldActions = new Set();
+let mouseMoveTarget = null;
+let rightHeld = false;
 
 let state = {
     mode: 'demo', phase: 'idle',
@@ -529,6 +556,37 @@ let state = {
     countdownStage: 3, countdownTimer: 0,
     _rafId: null,
 };
+
+/* 是否要對某個潛隱單位「完全隱藏」（PVE 中敵方 AI 潛隱時） */
+function isFullyHidden(f){
+    return f && f.stealth
+        && state.mode === 'play'
+        && state.battleMode === 'pve'
+        && f.team === 'B';
+}
+
+/* 取得施法方向瞄準點：電腦用滑鼠；否則退回目標或面向 */
+function getAimPoint(actor){
+    if(IS_PC && mouseWorld.x !== null && mouseWorld.y !== null
+       && isFinite(mouseWorld.x) && isFinite(mouseWorld.y)){
+        return { x: mouseWorld.x, y: mouseWorld.y };
+    }
+    const tgt = actor.target;
+    if(tgt && !tgt.dead && !tgt.stealth){
+        return { x: tgt.x, y: tgt.y };
+    }
+    return { x: actor.x + actor.facing * 400, y: actor.y };
+}
+
+/* 點到線段距離（用於 E 方向衝刺路徑命中判定） */
+function pointToSegmentDist(px, py, x1, y1, x2, y2){
+    const dx = x2 - x1, dy = y2 - y1;
+    const len2 = dx*dx + dy*dy;
+    if(len2 === 0) return Math.hypot(px - x1, py - y1);
+    let t = ((px - x1)*dx + (py - y1)*dy) / len2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (x1 + t*dx), py - (y1 + t*dy));
+}
 
 function createFighter(x, y, team, idx, diff){
     return {
@@ -598,6 +656,8 @@ function resetState(){
     state.effects = []; state.projectiles = [];
     state.shake = 0; state.flash = 0;
     heldActions.clear();
+    mouseMoveTarget = null;
+    rightHeld = false;
 }
 
 /* =========================================================
@@ -645,7 +705,9 @@ function dealDamage(attacker, target, baseDmg, type, opts={}){
     target.hitTimer = 220;
     target.hitAngle = Math.atan2(attacker.y - target.y, attacker.x - target.x);
     const color = type==='true' ? '#b0b0b0' : type==='magic' ? '#00bfff' : '#ff8c00';
-    addDamage(target.x + (Math.random()*30-15), target.y - 50, `-${Math.floor(dmg)}`, color);
+    if(!isFullyHidden(target)){
+        addDamage(target.x + (Math.random()*30-15), target.y - 50, `-${Math.floor(dmg)}`, color);
+    }
     if(target.hp <= 0 && state.mode==='play') killFighter(target);
     return dmg;
 }
@@ -696,7 +758,7 @@ function detonateMarks(attacker, target){
 function castIgnite(actor, target){
     if(!actor || actor.dead) return false;
     if(actor.summonerCd.D > 0) return false;
-    if(!target || target.dead || target.untargetable) return false;
+    if(!target || target.dead || target.untargetable || target.stealth) return false;
     const dist = Math.hypot(target.x - actor.x, target.y - actor.y);
     if(dist > 600) return false;
     actor.summonerCd.D = SUMMONER.D.cd;
@@ -771,9 +833,12 @@ async function moveActorNear(actor, target, desiredDist, token){
 
 async function castAction(actor, target, action, token, isDemo, opts = {}){
     if(isDemo && token !== currentToken) return;
-    if(!actor || !target || actor.dead || target.dead) return;
+    if(!actor || actor.dead) return;
+    const directional = !!opts.directional;
+    if(!directional && (!target || target.dead) && action !== 'W') return;
     if(!isDemo && !canCast(actor, action)) return;
-    if(!isDemo && target.untargetable && ['AA','Q','E','R'].includes(action)) return;
+    if(!isDemo && !directional && target && target.untargetable && ['AA','Q','E','R'].includes(action)) return;
+    if(!isDemo && !directional && target && target.stealth && ['AA','Q','E','R'].includes(action)) return;
     if(!isDemo) actor.busy = true;
 
     try {
@@ -794,6 +859,7 @@ async function castAction(actor, target, action, token, isDemo, opts = {}){
             await delay(150);
             if(isDemo && token !== currentToken) return;
             if(!isDemo && target.untargetable) return;
+            if(!isDemo && target.stealth) return;
             actor.state = 'active'; playSound('slash'); playSound('hit');
 
             const ang = Math.atan2(target.y - actor.y, target.x - actor.x);
@@ -831,15 +897,15 @@ async function castAction(actor, target, action, token, isDemo, opts = {}){
             actor.state = 'recovery'; await delay(180);
         }
         else if(action === 'Q'){
-            actor.facing = target.x > actor.x ? 1 : -1;
+            let aimX = opts.aimX;
+            let aimY = opts.aimY;
+            if(!isFinite(aimX)) aimX = target ? target.x : actor.x + actor.facing*600;
+            if(!isFinite(aimY)) aimY = target ? target.y : actor.y;
+            actor.facing = aimX > actor.x ? 1 : -1;
             actor.state = 'windup'; playSound('windup');
             await delay(100);
             if(isDemo && token !== currentToken) return;
             actor.state = 'active'; playSound('slash');
-            let aimX = opts.aimX !== undefined ? opts.aimX : target.x;
-            let aimY = opts.aimY !== undefined ? opts.aimY : target.y;
-            if(!isFinite(aimX)) aimX = target.x;
-            if(!isFinite(aimY)) aimY = target.y;
             const dx = aimX-actor.x, dy = aimY-actor.y, d2 = Math.hypot(dx,dy) || 1;
             state.projectiles.push({
                 x:actor.x, y:actor.y, vx:dx/d2*1.25, vy:dy/d2*1.25,
@@ -851,7 +917,7 @@ async function castAction(actor, target, action, token, isDemo, opts = {}){
             actor.state = 'recovery'; await delay(120);
         }
         else if(action === 'W'){
-            actor.facing = target.x > actor.x ? 1 : -1;
+            if(target) actor.facing = target.x > actor.x ? 1 : -1;
             actor.state = 'windup'; playSound('windup');
             await delay(100);
             if(isDemo && token !== currentToken) return;
@@ -859,7 +925,7 @@ async function castAction(actor, target, action, token, isDemo, opts = {}){
             actor.stealth = true; actor.empowered = true;
             actor.attackCd = 0;
             playSound('stealth');
-            state.effects.push({type:'explode', x:actor.x, y:actor.y, radius:50, life:400, maxLife:400, color:'rgba(0,0,0,.8)'});
+            state.effects.push({type:'explode', x:actor.x, y:actor.y, radius:50, life:400, maxLife:400, color:'rgba(0,0,0,.8)', owner:actor});
             if(!isDemo){
                 setTimeout(()=>{
                     if(actor.stealth && !actor.dead){
@@ -872,49 +938,148 @@ async function castAction(actor, target, action, token, isDemo, opts = {}){
             return;
         }
         else if(action === 'E'){
-            actor.facing = target.x > actor.x ? 1 : -1;
-            actor.state = 'windup'; playSound('windup');
-            await delay(100);
-            if(isDemo && token !== currentToken) return;
-            if(!isDemo && target.untargetable) return;
-            actor.state = 'active';
-            const a = Math.atan2(target.y-actor.y, target.x-actor.x);
-            const tx = target.x + Math.cos(a)*60, ty = target.y + Math.sin(a)*60;
-            state.effects.push({type:'dash_attack', startX:actor.x, startY:actor.y, endX:tx, endY:ty, life:300, maxLife:300});
-            playSound('dash'); playSound('hit');
-            if(isFinite(tx) && isFinite(ty)){ actor.x = tx; actor.y = ty; }
-            actor.facing = target.x > actor.x ? 1 : -1;
-            state.shake = 6;
-            const b = 200 + actor.extraAd * 0.7;
-            dealDamage(actor, target, b, 'phys');
-            if(target.marks.shun > 0){
-                target.marks.shun = 0;
-                if(!isDemo){ actor.cooldowns.E = 0; actor.energy = Math.min(actor.maxEnergy, actor.energy + 25); }
+            if(directional){
+                let aimX = opts.aimX, aimY = opts.aimY;
+                if(!isFinite(aimX) || !isFinite(aimY)){
+                    if(target){ aimX = target.x; aimY = target.y; }
+                    else { aimX = actor.x + actor.facing*360; aimY = actor.y; }
+                }
+                let dx = aimX - actor.x, dy = aimY - actor.y;
+                let d = Math.hypot(dx, dy);
+                if(d < 1){ dx = actor.facing; dy = 0; d = 1; }
+                const dirX = dx/d, dirY = dy/d;
+                const dashDist = Math.min(d, 360);
+                actor.facing = dirX > 0 ? 1 : -1;
+                actor.state = 'windup'; playSound('windup');
+                await delay(100);
+                if(isDemo && token !== currentToken) return;
+                actor.state = 'active';
+                const oldX = actor.x, oldY = actor.y;
+                const tx = oldX + dirX * dashDist;
+                const ty = oldY + dirY * dashDist;
+                state.effects.push({type:'dash_attack', startX:oldX, startY:oldY, endX:tx, endY:ty, life:300, maxLife:300});
+                playSound('dash');
+                actor.x = tx; actor.y = ty;
+                clampActor(actor);
+                const hitRadius = 80;
+                const lineRadius = 55;
+                const enemies = getEnemies(actor);
+                let hitAny = false;
+                let refreshed = false;
+                for(const e of enemies){
+                    if(e.dead || e.untargetable || e.stealth) continue;
+                    const distToEnd = Math.hypot(e.x - actor.x, e.y - actor.y);
+                    const lineDist = pointToSegmentDist(e.x, e.y, oldX, oldY, actor.x, actor.y);
+                    if(distToEnd <= hitRadius || lineDist <= lineRadius){
+                        hitAny = true;
+                        const b = 200 + actor.extraAd * 0.7;
+                        dealDamage(actor, e, b, 'phys');
+                        if(e.marks.shun > 0){
+                            e.marks.shun = 0;
+                            if(!isDemo && !refreshed){
+                                actor.cooldowns.E = 0;
+                                actor.energy = Math.min(actor.maxEnergy, actor.energy + 25);
+                                refreshed = true;
+                            }
+                        }
+                        e.marks.shi = 3000; e.marks.mo = 3000;
+                        state.effects.push({type:'explode', x:e.x, y:e.y, radius:40, life:200, maxLife:200, color:'rgba(0,229,255,.8)'});
+                    }
+                }
+                if(hitAny){ playSound('hit'); state.shake = 6; }
+                actor.state = 'recovery'; await delay(150);
+            } else {
+                actor.facing = target.x > actor.x ? 1 : -1;
+                actor.state = 'windup'; playSound('windup');
+                await delay(100);
+                if(isDemo && token !== currentToken) return;
+                if(!isDemo && target.untargetable) return;
+                if(!isDemo && target.stealth) return;
+                actor.state = 'active';
+                const a = Math.atan2(target.y-actor.y, target.x-actor.x);
+                const tx = target.x + Math.cos(a)*60, ty = target.y + Math.sin(a)*60;
+                state.effects.push({type:'dash_attack', startX:actor.x, startY:actor.y, endX:tx, endY:ty, life:300, maxLife:300});
+                playSound('dash'); playSound('hit');
+                if(isFinite(tx) && isFinite(ty)){ actor.x = tx; actor.y = ty; }
+                actor.facing = target.x > actor.x ? 1 : -1;
+                state.shake = 6;
+                const b = 200 + actor.extraAd * 0.7;
+                dealDamage(actor, target, b, 'phys');
+                if(target.marks.shun > 0){
+                    target.marks.shun = 0;
+                    if(!isDemo){ actor.cooldowns.E = 0; actor.energy = Math.min(actor.maxEnergy, actor.energy + 25); }
+                }
+                target.marks.shi = 3000; target.marks.mo = 3000;
+                state.effects.push({type:'explode', x:target.x, y:target.y, radius:40, life:200, maxLife:200, color:'rgba(0,229,255,.8)'});
+                actor.state = 'recovery'; await delay(150);
             }
-            target.marks.shi = 3000; target.marks.mo = 3000;
-            state.effects.push({type:'explode', x:target.x, y:target.y, radius:40, life:200, maxLife:200, color:'rgba(0,229,255,.8)'});
-            actor.state = 'recovery'; await delay(150);
         }
         else if(action === 'R'){
-            actor.untargetable = true;
-            actor.facing = target.x > actor.x ? 1 : -1;
-            actor.state = 'windup'; playSound('windup');
-            await delay(450);
-            if(isDemo && token !== currentToken){ actor.untargetable = false; return; }
-            actor.untargetable = false;
-            actor.state = 'active'; playSound('ultimate');
-            state.flash = 0.3; state.shake = 20;
-            let aimX = opts.aimX !== undefined ? opts.aimX : target.x;
-            if(!isFinite(aimX)) aimX = target.x;
-            const newX = aimX - (aimX > actor.x ? 80 : -80);
-            if(isFinite(newX)) actor.x = newX;
-            actor.facing = target.x > actor.x ? 1 : -1;
-            const b = 350 + actor.extraAd * 1.1;
-            dealDamage(actor, target, b, 'phys');
-            target.marks.zhong = 3000;
-            state.effects.push({type:'explode', x:target.x, y:target.y, radius:110, life:600, maxLife:600, color:'rgba(128,0,128,.9)'});
-            state.effects.push({type:'shockwave', x:target.x, y:target.y, radius:180, color:'rgba(128,0,128,.8)', life:500, maxLife:500});
-            actor.state = 'recovery'; await delay(200);
+            if(directional){
+                let aimX = opts.aimX, aimY = opts.aimY;
+                if(!isFinite(aimX) || !isFinite(aimY)){
+                    if(target){ aimX = target.x; aimY = target.y; }
+                    else { aimX = actor.x + actor.facing*480; aimY = actor.y; }
+                }
+                let dx = aimX - actor.x, dy = aimY - actor.y;
+                let d = Math.hypot(dx, dy);
+                if(d < 1){ dx = actor.facing; dy = 0; d = 1; }
+                const dirX = dx/d, dirY = dy/d;
+                const moveDist = Math.min(d, 480);
+                const landX = actor.x + dirX * moveDist;
+                const landY = actor.y + dirY * moveDist;
+
+                actor.untargetable = true;
+                actor.facing = dirX > 0 ? 1 : -1;
+                actor.state = 'windup'; playSound('windup');
+                await delay(450);
+                if(isDemo && token !== currentToken){ actor.untargetable = false; return; }
+                actor.untargetable = false;
+                actor.state = 'active'; playSound('ultimate');
+                state.flash = 0.3; state.shake = 20;
+                actor.x = landX; actor.y = landY;
+                clampActor(actor);
+                const radius = 140;
+                const enemies = getEnemies(actor);
+                let hitAny = false;
+                for(const e of enemies){
+                    if(e.dead || e.untargetable || e.stealth) continue;
+                    if(Math.hypot(e.x - actor.x, e.y - actor.y) <= radius){
+                        hitAny = true;
+                        const b = 350 + actor.extraAd * 1.1;
+                        dealDamage(actor, e, b, 'phys');
+                        e.marks.zhong = 3000;
+                        state.effects.push({type:'explode', x:e.x, y:e.y, radius:110, life:600, maxLife:600, color:'rgba(128,0,128,.9)'});
+                        state.effects.push({type:'shockwave', x:e.x, y:e.y, radius:180, color:'rgba(128,0,128,.8)', life:500, maxLife:500});
+                    }
+                }
+                if(!hitAny){
+                    state.effects.push({type:'explode', x:actor.x, y:actor.y, radius:110, life:600, maxLife:600, color:'rgba(128,0,128,.5)'});
+                    state.effects.push({type:'shockwave', x:actor.x, y:actor.y, radius:180, color:'rgba(128,0,128,.5)', life:500, maxLife:500});
+                }
+                actor.state = 'recovery'; await delay(200);
+            } else {
+                actor.untargetable = true;
+                actor.facing = target.x > actor.x ? 1 : -1;
+                actor.state = 'windup'; playSound('windup');
+                await delay(450);
+                if(isDemo && token !== currentToken){ actor.untargetable = false; return; }
+                actor.untargetable = false;
+                if(!isDemo && (target.untargetable || target.stealth)) return;
+                actor.state = 'active'; playSound('ultimate');
+                state.flash = 0.3; state.shake = 20;
+                let aimX = opts.aimX !== undefined ? opts.aimX : target.x;
+                if(!isFinite(aimX)) aimX = target.x;
+                const newX = aimX - (aimX > actor.x ? 80 : -80);
+                if(isFinite(newX)) actor.x = newX;
+                actor.facing = target.x > actor.x ? 1 : -1;
+                const b = 350 + actor.extraAd * 1.1;
+                dealDamage(actor, target, b, 'phys');
+                target.marks.zhong = 3000;
+                state.effects.push({type:'explode', x:target.x, y:target.y, radius:110, life:600, maxLife:600, color:'rgba(128,0,128,.9)'});
+                state.effects.push({type:'shockwave', x:target.x, y:target.y, radius:180, color:'rgba(128,0,128,.8)', life:500, maxLife:500});
+                actor.state = 'recovery'; await delay(200);
+            }
         }
     } finally {
         if(!isDemo){
@@ -933,31 +1098,44 @@ async function performAction(action, token = currentToken){
         const p = state.playerUnit;
         if(!p || p.dead) return;
 
+        if(!rightHeld) mouseMoveTarget = null;
+
         if(action === 'D'){
             let tgt = p.target;
-            if(!tgt || tgt.dead || tgt.untargetable) tgt = pickTargetForPlayer();
+            if(!tgt || tgt.dead || tgt.untargetable || tgt.stealth) tgt = pickTargetForPlayer();
             if(tgt) castIgnite(p, tgt);
             return;
         }
         if(action === 'F'){
-            let dx = p.facing, dy = 0;
-            if(joystickActive && (Math.abs(joystickVector.x) + Math.abs(joystickVector.y) > 0.1)){
+            let dx, dy;
+            if(IS_PC && mouseWorld.x !== null && isFinite(mouseWorld.x) && isFinite(mouseWorld.y)){
+                dx = mouseWorld.x - p.x;
+                dy = mouseWorld.y - p.y;
+            } else if(joystickActive && (Math.abs(joystickVector.x) + Math.abs(joystickVector.y) > 0.1)){
                 dx = joystickVector.x; dy = joystickVector.y;
+            } else {
+                dx = p.facing; dy = 0;
             }
             castFlash(p, dx, dy);
             return;
         }
 
-        if(!p.target || p.target.dead){
+        if(!p.target || p.target.dead || p.target.stealth){
             p.target = pickTargetForPlayer();
         }
+
+        if(IS_PC && (action === 'Q' || action === 'E' || action === 'R')){
+            const aim = getAimPoint(p);
+            return castAction(p, p.target, action, token, false, { directional: true, aimX: aim.x, aimY: aim.y });
+        }
+
         return castAction(p, p.target, action, token, false);
     }
     return castAction(state.playerUnit, state.teamB[0], action, token, true);
 }
 
 function pickTargetForPlayer(){
-    const enemies = state.teamB.filter(f => !f.dead && !f.untargetable);
+    const enemies = state.teamB.filter(f => !f.dead && !f.untargetable && !f.stealth);
     if(!enemies.length) return null;
     let best = enemies[0], bd = Infinity;
     for(const e of enemies){
@@ -981,6 +1159,8 @@ function drawLab(){
 }
 
 function drawFighter(f){
+    if(isFullyHidden(f)) return;
+
     const mainColor = f.team === 'A' ? '#00aaff' : '#ff3366';
     const glowColor = f.team === 'A' ? '#00e5ff' : '#ff3366';
     ctx.save();
@@ -1065,6 +1245,7 @@ function updateEffects(dt){
         const e = state.effects[i];
         e.life -= dt;
         if(e.life <= 0){ state.effects.splice(i,1); continue; }
+        if(e.owner && isFullyHidden(e.owner)){ state.effects.splice(i,1); continue; }
         ctx.save();
         ctx.globalAlpha = Math.max(0, e.life/e.maxLife);
         if(e.type==='slash'){
@@ -1247,7 +1428,7 @@ function updateProjectiles(dt){
 
         const enemies = p.team === 'A' ? state.teamB : state.teamA;
         for(const victim of enemies){
-            if(victim.dead || victim.untargetable) continue;
+            if(victim.dead || victim.untargetable || victim.stealth) continue;
             const d = Math.hypot(p.x-victim.x, p.y-victim.y);
             if(d < 50 && !p.hit){
                 p.hit = true;
@@ -1285,7 +1466,7 @@ function renderCanvas(){
 function renderLoop(){ renderCanvas(); requestAnimationFrame(renderLoop); }
 
 /* =========================================================
-   Demo 時間軸（完整技能說明）
+   Demo 時間軸
 ========================================================= */
 const timeline = [
     { start:0, end:5, scene:'INTRO', title:'墨咒影語', sub:'— 痕 —', key:'—', name:'英雄聚光燈',
@@ -1309,7 +1490,7 @@ const timeline = [
             <b style="color:#00e5ff">射程：</b>約 720<br>
             <b style="color:#ff8c00">物理傷害：</b>230 + 0.8 額外AD<br>
             <b style="color:#ffff00">附加印記：</b>瞬印 + <span style="color:#008b8b">墨印</span>（各 3 秒）<br>
-            <span style="color:#888">投擲巨大咒刃，命中首個敵人後引爆印記。</span>` },
+            <span style="color:#888">電腦版朝滑鼠方向投擲。</span>` },
     { start:26, end:36, scene:'W', title:'W：潛影咒備', sub:'55 能量 · 8.4 秒冷卻', key:'W', name:'潛影咒備',
       desc:`<b style="color:#00e5ff">能量消耗：</b>55<br>
             <b style="color:#00e5ff">冷卻：</b>8.4 秒<br>
@@ -1325,27 +1506,28 @@ const timeline = [
             <b style="color:#ff8c00">物理傷害：</b>200 + 0.7 額外AD<br>
             <b style="color:#00e5ff">刷新條件：</b>命中帶 <span style="color:#ffff00">瞬印</span> 的敵人<br>
             <span style="color:#00e5ff">　　　　　</span>→ 刷新 E 冷卻 + 回復 25 能量<br>
-            <b style="color:#008b8b">附加印記：</b>弒印 + 墨印（各 3 秒）` },
+            <b style="color:#008b8b">附加印記：</b>弒印 + 墨印（各 3 秒）<br>
+            <span style="color:#888">電腦版朝滑鼠方向衝刺，路徑與落點敵人皆受傷。</span>` },
     { start:44, end:52, scene:'R', title:'R：墨咒終印', sub:'終極技 · 42 秒冷卻', key:'R', name:'墨咒終印',
       desc:`<b style="color:#00e5ff">冷卻：</b>42 秒<br>
             <b style="color:#00e5ff">射程：</b>約 480<br>
             <b style="color:#c8c8ff">吟唱：</b>0.5 秒（期間無指定，閃避所有傷害）<br>
             <b style="color:#ff8c00">物理傷害：</b>350 + 1.1 額外AD<br>
             <b style="color:#800080">附加印記：</b>終印（3 秒）<br>
-            <span style="color:#888">瞬移至目標，是痕的核心斬殺技能。</span>` },
+            <span style="color:#888">電腦版朝滑鼠方向瞬移，落點範圍內敵人全部命中。</span>` },
     { start:52, end:60, scene:'D', title:'D：點燃', sub:'召喚師技能 · 180 秒冷卻', key:'D', name:'點燃',
       desc:`<b style="color:#ffaa00">類型：</b>召喚師技能<br>
             <b style="color:#ffaa00">冷卻：</b>180 秒<br>
             <b style="color:#ffaa00">射程：</b>600<br>
             <b style="color:#b0b0b0">真實傷害：</b>410（5 秒內每 1 秒 82）<br>
             <b style="color:#ffaa00">特性：</b>無視護甲與魔抗，斬殺期壓血線專用<br>
-            <span style="color:#888">PC 按 D；手機點 D（自動打當前目標或最近敵人）。</span>` },
+            <span style="color:#888">自動鎖定當前目標或最近敵人。</span>` },
     { start:60, end:68, scene:'F', title:'F：閃現', sub:'召喚師技能 · 180 秒冷卻', key:'F', name:'閃現',
       desc:`<b style="color:#ffaa00">類型：</b>召喚師技能<br>
             <b style="color:#ffaa00">冷卻：</b>180 秒<br>
             <b style="color:#ffaa00">距離：</b>400<br>
             <b style="color:#00e5ff">操作：</b>PC 按 F；手機點 F<br>
-            <b style="color:#00e5ff">方向：</b>依搖桿方向；無搖桿時朝面向<br>
+            <b style="color:#00e5ff">方向：</b>電腦朝滑鼠；手機依搖桿<br>
             <span style="color:#888">可穿牆、可躲大招、可追擊或逃生。</span>` },
     ...generateComboTimeline(68),
 ];
@@ -1478,6 +1660,8 @@ function backToMenu(){
     state.teamB = [];
     state.playerUnit = null;
     heldActions.clear();
+    mouseMoveTarget = null;
+    rightHeld = false;
     currentToken++;
 
     document.getElementById('result-overlay').style.display = 'none';
@@ -1654,7 +1838,6 @@ function executeSceneLogic(dt){
             f.armorDebuffTimer = 0; f._regenTimer = 0;
         }
     } else f._regenTimer = 0;
-    // 玩家移動中施法邏輯在 demo 由 moveActorNear 自動處理，無需特殊處理
 }
 
 /* =========================================================
@@ -1710,36 +1893,56 @@ function updatePlayMode(dt){
                 dot.tickTimer -= 1000;
                 const tickDmg = dot.total / 5;
                 f.hp = Math.max(0, f.hp - tickDmg);
-                addDamage(f.x + (Math.random()*20-10), f.y - 55, `-${Math.floor(tickDmg)}`, '#ff4400');
+                if(!isFullyHidden(f)){
+                    addDamage(f.x + (Math.random()*20-10), f.y - 55, `-${Math.floor(tickDmg)}`, '#ff4400');
+                }
                 if(f.hp <= 0){ killFighter(f); break; }
             }
             if(dot.remaining <= 0) f.dots.splice(i, 1);
         }
     }
 
-    // ★ 玩家移動：施法硬直期間不移動（前搖/命中/後搖）
     const p = state.playerUnit;
     const pLocked = p && (p.state === 'windup' || p.state === 'active' || p.state === 'recovery');
-    if(state.battleMode === 'pve' && p && !p.dead && joystickActive && !p.untargetable && !pLocked){
+    if(state.battleMode === 'pve' && p && !p.dead && !p.untargetable && !pLocked){
         const speed = p.moveSpeed * dt / 1000;
-        p.x += joystickVector.x * speed;
-        p.y += joystickVector.y * speed;
-        if(joystickVector.x > 0.1) p.facing = 1;
-        else if(joystickVector.x < -0.1) p.facing = -1;
-        clampActor(p);
+        const joyActive = joystickActive && (Math.abs(joystickVector.x) + Math.abs(joystickVector.y) > 0.1);
+        if(joyActive){
+            p.x += joystickVector.x * speed;
+            p.y += joystickVector.y * speed;
+            if(joystickVector.x > 0.1) p.facing = 1;
+            else if(joystickVector.x < -0.1) p.facing = -1;
+            clampActor(p);
+        } else if(mouseMoveTarget){
+            const dx = mouseMoveTarget.x - p.x, dy = mouseMoveTarget.y - p.y;
+            const d = Math.hypot(dx, dy);
+            if(d <= 6){
+                mouseMoveTarget = null;
+            } else {
+                const step = Math.min(d, speed);
+                p.x += dx / d * step;
+                p.y += dy / d * step;
+                if(dx > 1) p.facing = 1;
+                else if(dx < -1) p.facing = -1;
+                clampActor(p);
+            }
+        }
     }
 
-    // ★ 按住技能持續觸發（走 A 自動循環）
     if(state.battleMode === 'pve' && p && !p.dead && !p.busy && heldActions.size > 0){
         const order = ['AA','Q','E','W','R','D','F'];
         for(const k of order){
             if(!heldActions.has(k)) continue;
             if(k === 'AA'){
-                if(p.attackCd > 0) continue;
-                if(!p.target || p.target.dead) p.target = pickTargetForPlayer();
+                if(!p.target || p.target.dead || p.target.stealth) p.target = pickTargetForPlayer();
                 if(!p.target) continue;
                 const d = Math.hypot(p.target.x - p.x, p.target.y - p.y);
-                if(d > p.attackRange + 35) continue;
+                if(d > p.attackRange + 30){
+                    if(!pLocked) mouseMoveTarget = { x: p.target.x, y: p.target.y };
+                    continue;
+                }
+                mouseMoveTarget = null;
+                if(p.attackCd > 0) continue;
                 performAction('AA');
                 break;
             }
@@ -1824,7 +2027,7 @@ function projectileThreat(actor, p){
 }
 
 function positionDanger(actor, x, y){
-    const enemies = getEnemies(actor).filter(e => !e.dead && !e.untargetable);
+    const enemies = getEnemies(actor).filter(e => !e.dead && !e.untargetable && !e.stealth);
     let danger = 0;
     for(const e of enemies){
         const dist = Math.hypot(e.x - x, e.y - y);
@@ -1861,7 +2064,7 @@ function pickBestMoveDir(actor, baseX, baseY, enemies){
 }
 
 function pickTarget(actor){
-    const enemies = getEnemies(actor).filter(e => !e.dead && !e.untargetable);
+    const enemies = getEnemies(actor).filter(e => !e.dead && !e.untargetable && !e.stealth);
     if(!enemies.length) return null;
     const diff = actor.difficulty;
 
@@ -2020,7 +2223,7 @@ function chooseBestAction(actor, target, dist){
 }
 
 function aiProgressCombo(actor, dt){
-    if(!actor.comboTarget || actor.comboTarget.dead){
+    if(!actor.comboTarget || actor.comboTarget.dead || actor.comboTarget.stealth){
         actor.comboQueue = []; actor.comboTarget = null; return false;
     }
     actor.comboWaitTimer -= dt;
@@ -2050,7 +2253,7 @@ function aiDecide(actor, diff){
     if(!target) return;
     const dist = Math.hypot(target.x - actor.x, target.y - actor.y);
     const hpRatio = actor.hp / actor.maxHp;
-    const enemies = getEnemies(actor).filter(e => !e.dead);
+    const enemies = getEnemies(actor).filter(e => !e.dead && !e.stealth);
 
     for(const e of enemies){
         if(e.untargetable && e.busy && e !== actor){
@@ -2127,7 +2330,9 @@ function updateAIFor(actor, dt){
     const diff = actor.difficulty;
     if(diff.name === '練習'){ updateAIMovement(actor, dt); return; }
     if(actor.untargetable){ updateAIMovement(actor, dt); return; }
-    if(!actor.target || actor.target.dead || actor.target.untargetable) actor.target = pickTarget(actor);
+    if(!actor.target || actor.target.dead || actor.target.untargetable || actor.target.stealth){
+        actor.target = pickTarget(actor);
+    }
     if(actor.comboQueue.length > 0){
         if(aiProgressCombo(actor, dt)){ updateAIMovement(actor, dt); return; }
     }
@@ -2146,7 +2351,6 @@ function updateAIMovement(actor, dt){
     const W = canvas.width, H = canvas.height;
     const diff = actor.difficulty;
     const isPractice = diff.name === '練習';
-    // AI 後搖期間也暫停移動（與玩家一致）
     const locked = actor.busy && (actor.state === 'windup' || actor.state === 'active' || actor.state === 'recovery');
     if(locked) return;
     const speed = actor.moveSpeed * dt / 1000 * (isPractice ? 0.35 : 1);
@@ -2217,7 +2421,7 @@ function updateAIMovement(actor, dt){
     if(!isPractice){
         actor._moveDirTimer -= dt;
         if(actor._moveDirTimer <= 0 || !actor._cachedMoveDir){
-            const enemies = getEnemies(actor).filter(e => !e.dead && !e.untargetable);
+            const enemies = getEnemies(actor).filter(e => !e.dead && !e.untargetable && !e.stealth);
             actor._cachedMoveDir = pickBestMoveDir(actor, baseX, baseY, enemies);
             actor._moveDirTimer = 80;
         }
@@ -2359,20 +2563,25 @@ function updateSkillBtn(prefix, actor){
 /* =========================================================
    輸入
 ========================================================= */
+/* 鍵盤：Q/W/E/R/D/F 技能，A 普攻（自動追擊目標） */
 window.addEventListener('keydown', e=>{
     if(state.mode !== 'play' || state.phase !== 'fighting') return;
     if(state.battleMode === 'aivai') return;
-    const k = e.key.toUpperCase();
-    if(['Q','W','E','R','D','F'].includes(k)){
+    let k = e.key.toUpperCase();
+    if(k === 'A') k = 'AA';
+    if(['Q','W','E','R','D','F','AA'].includes(k)){
+        e.preventDefault();
         heldActions.add(k);
         performAction(k);
     }
 });
 window.addEventListener('keyup', e=>{
-    heldActions.delete(e.key.toUpperCase());
+    let k = e.key.toUpperCase();
+    if(k === 'A') k = 'AA';
+    heldActions.delete(k);
 });
 
-// 手機/PC 按鈕：改為 pointerdown 觸發 + 按住持續
+// 手機/PC 按鈕：pointerdown 觸發 + 按住持續
 document.querySelectorAll('[onclick*="performAction"]').forEach(btn => {
     const attr = btn.getAttribute('onclick');
     const m = attr && attr.match(/performAction\('(\w+)'\)/);
@@ -2391,12 +2600,57 @@ document.querySelectorAll('[onclick*="performAction"]').forEach(btn => {
     btn.addEventListener('pointerleave', release);
 });
 
+/* 畫布滑鼠：
+   - 左鍵：點敵人（60 碼內）鎖定並普攻
+   - 右鍵：移動到點擊位置（按住可持續更新），點敵人則追擊攻擊
+   已全域禁用右鍵選單 */
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+/* 滑鼠在畫布上的位置：供電腦版方向施法 */
+canvas.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    const sx = canvas.width/rect.width, sy = canvas.height/rect.height;
+    mouseWorld.x = (e.clientX - rect.left) * sx;
+    mouseWorld.y = (e.clientY - rect.top) * sy;
+});
+canvas.addEventListener('mouseleave', () => {
+    /* 保留最後位置，避免施法瞬間因移出畫布而 fallback */
+});
+
 canvas.addEventListener('mousedown', e=>{
     if(state.mode !== 'play' || state.phase !== 'fighting' || state.battleMode === 'aivai') return;
     const rect = canvas.getBoundingClientRect();
     const sx = canvas.width/rect.width, sy = canvas.height/rect.height;
     const mx = (e.clientX-rect.left)*sx, my = (e.clientY-rect.top)*sy;
-    const enemies = state.teamB.filter(f => !f.dead);
+
+    // 右鍵：移動 / 追擊（潛隱敵人不可見，不能點擊）
+    if(e.button === 2){
+        e.preventDefault();
+        rightHeld = true;
+        const enemies = state.teamB.filter(f => !f.dead && !f.untargetable && !f.stealth);
+        let clicked = null;
+        for(const en of enemies){
+            if(Math.hypot(mx-en.x, my-en.y) < 60){ clicked = en; break; }
+        }
+        if(clicked){
+            if(state.playerUnit){
+                state.playerUnit.target = clicked;
+                mouseMoveTarget = { x: clicked.x, y: clicked.y };
+                heldActions.add('AA');
+                performAction('AA');
+            }
+        } else {
+            mouseMoveTarget = {
+                x: Math.max(55, Math.min(canvas.width-55, mx)),
+                y: Math.max(55, Math.min(canvas.height-55, my))
+            };
+        }
+        return;
+    }
+    if(e.button !== 0) return;
+
+    // 左鍵：點敵人普攻
+    const enemies = state.teamB.filter(f => !f.dead && !f.untargetable && !f.stealth);
     let best = null, bd = Infinity;
     for(const en of enemies){
         const d = Math.hypot(mx-en.x, my-en.y);
@@ -2408,12 +2662,29 @@ canvas.addEventListener('mousedown', e=>{
         performAction('AA');
     }
 });
-window.addEventListener('mouseup', ()=>{ heldActions.delete('AA'); });
+window.addEventListener('mousemove', e=>{
+    if(!rightHeld) return;
+    if(state.mode !== 'play' || state.phase !== 'fighting' || state.battleMode === 'aivai'){ rightHeld = false; return; }
+    const rect = canvas.getBoundingClientRect();
+    const sx = canvas.width/rect.width, sy = canvas.height/rect.height;
+    mouseMoveTarget = {
+        x: Math.max(55, Math.min(canvas.width-55, (e.clientX-rect.left)*sx)),
+        y: Math.max(55, Math.min(canvas.height-55, (e.clientY-rect.top)*sy))
+    };
+});
+window.addEventListener('mouseup', e=>{
+    if(e.button === 2) rightHeld = false;
+    heldActions.delete('AA');
+});
 
 const joystickArea = document.getElementById('joystick-area');
 const joystickStick = document.getElementById('joystick-stick');
 const JOY_R = 55;
-function joyStart(e){ if(state.mode !== 'play' || state.phase !== 'fighting' || state.battleMode === 'aivai') return; joystickActive = true; joyMove(e); }
+function joyStart(e){
+    if(e.button !== undefined && e.button !== 0) return;
+    if(state.mode !== 'play' || state.phase !== 'fighting' || state.battleMode === 'aivai') return;
+    joystickActive = true; joyMove(e);
+}
 function joyMove(e){
     if(!joystickActive) return;
     if(e.cancelable) e.preventDefault();
@@ -2440,6 +2711,7 @@ window.addEventListener('mouseup', joyEnd);
 /* =========================================================
    啟動
 ========================================================= */
+fitGameContainer();
 resetState();
 requestAnimationFrame(renderLoop);
 </script>
